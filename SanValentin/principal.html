@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Amor 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+/* 🌈 FONDO PRINCIPAL */
+/* ========================= */
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#ff4e75,#ff9a9e,#fad0c4,#ff6f91);
+  background-size:400% 400%;
+  animation:gradiente 12s ease infinite;
+  transition:0.5s;
+}
+
+@keyframes gradiente{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* 💖 CORAZONES */
+/* ========================= */
+
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:flotar 6s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes flotar{
+  0%{transform:translateY(100vh) scale(1);opacity:1;}
+  100%{transform:translateY(-10vh) scale(1.5);opacity:0;}
+}
+
+/* ✉️ SOBRE */
+/* ========================= */
+
+.sobre{
+  width:320px;
+  height:200px;
+  background:white;
+  position:relative;
+  cursor:pointer;
+  border-radius:10px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+  transition:transform 1s;
+}
+
+.tapa{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff4e75;
+  clip-path:polygon(0 0, 50% 60%, 100% 0);
+  transform-origin:top;
+  transition:transform 1s;
+}
+
+.mensaje{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  background:#fff0f5;
+  color:#444;
+  opacity:0;
+  transition:opacity 1s;
+  border-radius:10px;
+}
+
+.abierto .tapa{
+  transform:rotateX(180deg);
+}
+
+.abierto .mensaje{
+  opacity:1;
+}
+
+/* 💌 CONTENIDO PRINCIPAL */
+/* ========================= */
+
+#contenido{
+  display:none;
+  width:100%;
+  padding:20px;
+  text-align:center;
+  flex-direction:column;
+  align-items:center;
+}
+
+body.light {
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  color: #333;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+  color: #f1f1f1;
+}
+
+h1 { margin:20px 0; }
+
+#texto{
+  max-width:700px;
+  margin-bottom:30px;
+  line-height:1.6;
+  border-right:2px solid currentColor;
+  white-space:pre-line;
+  min-height:120px;
+}
+
+.btn{
+  margin:10px;
+  padding:10px 18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.btn:hover{ transform:scale(1.05); }
+
+.galeria{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+.galeria img{
+  width:200px;
+  height:250px;
+  object-fit:cover;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.galeria img:hover{ transform:scale(1.05); }
+
+#sorpresa{
+  margin-top:20px;
+  opacity:0;
+  transition:0.5s;
+}
+
+#foto{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:90%;
+  height:auto;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  z-index:10;
+}
+
+.oculto{
+  display:none !important;
+}
+
+.mostrar{ opacity:1 !important; }
+
+</style>
+</head>
+
+<body>
+
+<!-- SOBRE -->
+<div class="sobre" onclick="abrirSobre(this)" id="sobre">
+  <div class="tapa"></div>
+  <div class="mensaje">
+    💌 Haz clic otra vez para descubrir algo especial
+  </div>
+</div>
+
+<!-- CONTENIDO COMPLETO -->
+<div id="contenido">
+
+<h1>Contigo, todo es amor ❤️</h1>
+
+<p id="texto"></p>
+
+<button class="btn" onclick="mostrarSorpresa()">💌 Mostrar mensaje</button>
+<div id="sorpresa">Aunque el silencio exista… mi corazón aún sabe tu nombre.</div>
+
+<button class="btn" onclick="toggleModo()">Cambiar modo</button>
+
+<h2 style="margin-top:40px;">Nuestra Galería</h2>
+<input type="file" id="subirFoto" accept="image/*" multiple class="oculto">
+<div class="galeria" id="galeria"></div>
+
+<imag id="foto" loop>
+  <source src="imag/imagen1.jpg" alt="foto">
+</imag>
+
+<h2 style="margin-top:40px;">Música de Fondo</h2>
+<input type="file" id="subirMusica" accept="audio/*" class="oculto">
+<button class="btn oculto" onclick="toggleMusica()">▶️</button>
+<button class="btn oculto" onclick="eliminarMusica()">❌</button>
+
+<audio id="musica" loop>
+  <source src="audio/musica1.mp3" type="audio/mp3">
+  Tu navegador no soporta audio.
+</audio>
+
+</div>
+
+<script>
+
+/* 💖 Corazones */
+function crearCorazon(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  heart.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(crearCorazon,500);
+
+
+let abierto=false;
+
+function abrirSobre(el){
+  if(!abierto){
+    el.classList.add("abierto");
+    abierto=true;
+  }else{
+    document.getElementById("contenido").style.display="flex";
+    el.style.display="none";
+    reproducirMusica();
+
+    // 👉 AQUÍ la agregas
+    document.getElementById("foto").style.display = "block";
+  }
+}
+
+
+/* 🌙 Modo */
+function toggleModo(){
+  document.body.classList.toggle("dark");
+  document.body.classList.toggle("light");
+}
+
+
+/* ✍️ Máquina escribir */
+const texto=`No te veo, no te hablo, no te escribo...
+Pero sigues apareciendo en los lugares más silenciosos de mi mente.
+
+Hay personas que no se borran con el tiempo,
+solo aprenden a vivir en la nostalgia.`;
+
+let i=0;
+function escribir(){
+  if(i<texto.length){
+    document.getElementById("texto").innerHTML+=texto.charAt(i);
+    i++;
+    setTimeout(escribir,35);
+  }
+}
+escribir();
+
+
+/* 💌 Sorpresa */
+function mostrarSorpresa(){
+  document.getElementById("sorpresa").classList.toggle("mostrar");
+}
+
+
+/* 📸 Galería */
+const galeria=document.getElementById("galeria");
+
+document.getElementById("subirFoto").addEventListener("change",function(event){
+  const archivos=event.target.files;
+  for(let archivo of archivos){
+    const reader=new FileReader();
+    reader.onload=function(e){
+      const img=document.createElement("img");
+      img.src=e.target.result;
+      galeria.appendChild(img);
+    };
+    reader.readAsDataURL(archivo);
+  }
+});
+
+
+/* 🎵 Música */
+const musica = document.getElementById("musica");
+
+/* Subir música */
+document.getElementById("subirMusica").addEventListener("change", function(event){
+  const archivo = event.target.files[0];
+  if(archivo){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      musica.src = e.target.result;
+      localStorage.setItem("musicaGuardada", e.target.result);
+      reproducirMusica();
+    };
+    reader.readAsDataURL(archivo);
+  }
+});
+
+/* Cargar música guardada */
+function cargarMusica(){
+  const musicaGuardada = localStorage.getItem("musicaGuardada");
+  if(musicaGuardada){
+    musica.src = musicaGuardada;
+  }
+}
+
+/* Reproducir */
+function reproducirMusica(){
+  musica.play().catch(()=>{});
+}
+
+/* Play / pausa */
+function toggleMusica(){
+  musica.paused ? musica.play() : musica.pause();
+}
+
+/* Eliminar música */
+function eliminarMusica(){
+  localStorage.removeItem("musicaGuardada");
+  musica.pause();
+  musica.src="";
+}
+
+
+/* 🔒 ACTIVADORES INVISIBLES */
+
+/* Doble clic en "Nuestra Galería" → subir fotos */
+document.querySelectorAll("h2")[0].addEventListener("dblclick",()=>{
+  document.getElementById("subirFoto").click();
+});
+
+/* Doble clic en "Música de Fondo" → subir música */
+document.querySelectorAll("h2")[1].addEventListener("dblclick",()=>{
+  document.getElementById("subirMusica").click();
+});
+
+/* Barra espaciadora → play / pausa */
+document.addEventListener("keydown",function(e){
+  if(e.code==="Space"){
+    e.preventDefault();
+    toggleMusica();
+  }
+});
+
+/* Ctrl + Delete → eliminar música */
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey && e.code==="Delete"){
+    eliminarMusica();
+  }
+});
+
+
+/* Cargar al iniciar */
+cargarMusica();
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+

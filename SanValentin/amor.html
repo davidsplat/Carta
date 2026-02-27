@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Amor 💞</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+  transition: 0.5s;
+}
+
+/* 🌞 Claro */
+body.light {
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  color: #333;
+}
+
+/* 🌙 Oscuro */
+body.dark {
+  background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+  color: #f1f1f1;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: clamp(28px, 5vw, 45px);
+}
+
+#texto {
+  max-width: 700px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  border-right: 2px solid currentColor;
+  white-space: pre-line;
+  min-height: 120px;
+}
+
+/* 📸 Galería */
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.galeria img {
+  width: 200px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+}
+
+/* Botones */
+.btn {
+  margin: 10px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+#sorpresa {
+  margin-top: 20px;
+  font-size: 18px;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.mostrar { opacity: 1 !important; }
+
+input[type="file"] {
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Contigo, todo es amor ❤️</h1>
+
+<p id="texto"></p>
+
+<button class="btn" onclick="mostrarSorpresa()">💌 Mostrar mensaje</button>
+<div id="sorpresa">Aunque el silencio exista… mi corazón aún sabe tu nombre.</div>
+
+<button class="btn" onclick="toggleModo()">🌙 Cambiar modo</button>
+
+<br><br>
+<h2>Nuestra Galería</h2>
+<input type="file" id="subirFoto" accept="image/*" multiple>
+<div class="galeria" id="galeria"></div>
+
+<br>
+<h2>Música de Fondo</h2>
+<input type="file" id="subirMusica" accept="audio/*">
+<button class="btn" onclick="toggleMusica()">▶️ Reproducir / Pausar</button>
+
+<audio id="musica" loop></audio>
+
+<script>
+/* 🌙 Modo automático */
+const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+function aplicarModo(e) {
+  document.body.classList.toggle("dark", e.matches);
+  document.body.classList.toggle("light", !e.matches);
+}
+aplicarModo(mediaQuery);
+mediaQuery.addEventListener("change", aplicarModo);
+
+function toggleModo() {
+  document.body.classList.toggle("dark");
+  document.body.classList.toggle("light");
+}
+
+/* Máquina de escribir */
+const texto = `No te veo, no te hablo, no te escribo...
+Pero sigues apareciendo en los lugares más silenciosos de mi mente.
+
+Hay personas que no se borran con el tiempo,
+solo aprenden a vivir en la nostalgia.`;
+
+let i = 0;
+function escribir() {
+  if (i < texto.length) {
+    document.getElementById("texto").innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(escribir, 35);
+  }
+}
+escribir();
+
+/* 💌 Sorpresa */
+function mostrarSorpresa() {
+  document.getElementById("sorpresa").classList.toggle("mostrar");
+}
+
+/* Guardar imágenes en localStorage */
+const galeria = document.getElementById("galeria");
+
+function guardarImagen(src) {
+  let imagenes = JSON.parse(localStorage.getItem("imagenes")) || [];
+  imagenes.push(src);
+  localStorage.setItem("imagenes", JSON.stringify(imagenes));
+}
+
+function cargarImagenes() {
+  let imagenes = JSON.parse(localStorage.getItem("imagenes")) || [];
+  imagenes.forEach(src => agregarImagen(src));
+}
+
+function agregarImagen(src) {
+  const img = document.createElement("img");
+  img.src = src;
+
+  // ❌ Doble clic para eliminar (sin botón visible)
+  img.addEventListener("dblclick", () => {
+    if (confirm("¿Eliminar esta imagen?")) {
+      img.remove();
+      eliminarImagen(src);
+    }
+  });
+
+  galeria.appendChild(img);
+}
+
+function eliminarImagen(src) {
+  let imagenes = JSON.parse(localStorage.getItem("imagenes")) || [];
+  imagenes = imagenes.filter(img => img !== src);
+  localStorage.setItem("imagenes", JSON.stringify(imagenes));
+}
+
+document.getElementById("subirFoto").addEventListener("change", function(event) {
+  const archivos = event.target.files;
+  for (let archivo of archivos) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      agregarImagen(e.target.result);
+      guardarImagen(e.target.result);
+    };
+    reader.readAsDataURL(archivo);
+  }
+});
+
+cargarImagenes();
+
+/* 🎵 Subir música propia */
+const musica = document.getElementById("musica");
+
+document.getElementById("subirMusica").addEventListener("change", function(event) {
+  const archivo = event.target.files[0];
+  if (archivo) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      musica.src = e.target.result;
+      localStorage.setItem("musica", e.target.result);
+    };
+    reader.readAsDataURL(archivo);
+  }
+});
+
+function cargarMusica() {
+  const musicaGuardada = localStorage.getItem("musica");
+  if (musicaGuardada) {
+    musica.src = musicaGuardada;
+  }
+}
+
+function toggleMusica() {
+  musica.paused ? musica.play() : musica.pause();
+}
+
+cargarMusica();
+</script>
+
+</body>
+</html>
+
+
+
+
